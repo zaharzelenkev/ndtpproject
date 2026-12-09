@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const NDTP=window.NDTP=window.NDTP||{},C=NDTP.core;if(!C)return;
-const {$}=C,canvas=$('#physCanvas'),controls=$('#physControls');if(!canvas||!controls)return;
+const {$,esc}=C,canvas=$('#physCanvas'),controls=$('#physControls');if(!canvas||!controls)return;
 const ctx=canvas.getContext('2d');
 const state={mode:'reflect',wavelength:650,angle:25,focus:55,power:70,medium:'glass',phase:0,slit:42,polar:35};
 const modes=[['reflect','Отражение'],['refract','Преломление'],['disperse','Дисперсия'],['focus','Фокусировка'],['diffract','Дифракция'],['interfere','Интерференция'],['diffuse','Рассеяние'],['coherent','Когерентность'],['polarize','Поляризация']];

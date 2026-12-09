@@ -182,13 +182,11 @@
             </button>
           </div>
           <div class="tabs" id="labTabs" role="tablist">
-            <button type="button" class="tab active" data-tab="task" role="tab">Задание</button>
-            <button type="button" class="tab" data-tab="steps" role="tab">Шаги</button>
-            <button type="button" class="tab" data-tab="help" role="tab">Управление</button>
+            <button type="button" class="tab" data-tab="task" role="tab">Задание</button>
+            <button type="button" class="tab active" data-tab="steps" role="tab">Шаги</button>
           </div>
-          <div class="tab-body" id="labTask"></div>
-          <div class="tab-body hidden" id="labSteps"><ol id="steps"></ol></div>
-          <div class="tab-body hidden" id="labHelp"></div>
+          <div class="tab-body hidden" id="labTask"></div>
+          <div class="tab-body" id="labSteps"><div class="steps-head" id="stepsHead"></div><ol id="steps"></ol></div>
           <div id="objective"></div>
           <div class="safety">
             <div class="safety-head"><span>Балл за задание</span><b id="safetyVal">100</b></div>
@@ -234,7 +232,7 @@
             <button id="btnStart" class="btn primary" type="button">Начать задание</button>
             <button id="btnStartCancel" class="btn" type="button">Отмена</button>
           </div>
-          <p class="hintline">Курсор свободен: наведите его на объект — появится подсказка с названием и действием, кликните ЛКМ или нажмите E. Камера поворачивается стрелками или перетаскиванием мыши. Удерживайте <kbd>Shift</kbd>, чтобы управлять обзором движением мыши.</p>
+          <p class="hintline">Курсор свободен: наведите его на объект — появится подсказка с названием и действием, кликните ЛКМ или нажмите E. Камера поворачивается стрелками или перетаскиванием мыши. Нажмите <kbd>Shift</kbd>, чтобы включить обзор движением мыши (ещё раз <kbd>Shift</kbd> или <kbd>Esc</kbd> — вернуться к свободному курсору).</p>
         </div>
       </div>
 

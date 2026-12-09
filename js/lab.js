@@ -1634,7 +1634,7 @@ function startGame(THREE) {
   function updatePlayer(dt) {
     const f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
     const s = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
-    const speed = keys.Space ? 5.2 : 3.2;               // бег — на пробеле (Shift занят переключением режима обзора)
+    const speed = keys.Space ? 5.2 : 3.2;               // бег — на пробеле (Shift — переключатель режима обзора)
     const sin = Math.sin(player.yaw), cos = Math.cos(player.yaw);
     let tx = 0, tz = 0;
     if (f || s) {                                       // вперёд = (-sin, -cos), вправо = (cos, -sin)
@@ -2515,6 +2515,16 @@ function startGame(THREE) {
         });
       }
     });
+    // показываем только текущий шаг — один понятный шаг за раз
+    let curIdx = -1;
+    for (let i = 0; i < ol.children.length; i++) { if (ol.children[i].className !== 'done') { curIdx = i; break; } }
+    for (let i = 0; i < ol.children.length; i++) ol.children[i].hidden = i !== curIdx;
+    const head = $('stepsHead');
+    if (head) {
+      if (!ol.children.length) head.innerHTML = '';
+      else if (curIdx >= 0) head.innerHTML = '<b>Шаг ' + (curIdx + 1) + ' / ' + ol.children.length + '</b><span>выполнено ' + curIdx + '</span>';
+      else head.innerHTML = '<b>Готово!</b><span>все шаги выполнены</span>';
+    }
     // следующее действие и расстояние до цели
     const info = objectiveInfo();
     if (info) {
@@ -2618,7 +2628,7 @@ function startGame(THREE) {
       list: [
         'W, A, S, D — ходьба; Пробел — бег; стрелки — поворот камеры с клавиатуры.',
         'Курсор свободен: наведите его на объект и кликните ЛКМ (или нажмите E). Перетаскивание мышью по пустому месту (или с зажатой ПКМ) тоже поворачивает камеру.',
-        'Удерживайте Shift — курсор захватывается, и камера управляется движением мыши, как в шутере; целью становится прицел в центре экрана. Отпустите Shift — курсор снова свободен.',
+        'Нажмите Shift — включается обзор мышью, как в шутере: камера следует за мышью, целью становится прицел в центре экрана. Ещё раз Shift (или Esc) — и курсор снова свободен.',
         'Esc — пауза, T — выбор сценария, H — справка, M — звук.',
         ['Маркер ', tri, ' над объектом и строка «Следующее действие» подсказывают, куда идти.'],
         'Шкала безопасности снижается при каждом нарушении ТБ; авария завершает сценарий.',
@@ -2730,7 +2740,8 @@ function startGame(THREE) {
   // --- два режима управления ---
   //  1) Свободный курсор (по умолчанию): курсор виден, объект выбирается наведением и кликом,
   //     камера поворачивается стрелками или перетаскиванием мыши.
-  //  2) Захват курсора (пока удерживается Shift): камера управляется движением мыши, цель — прицел в центре экрана.
+  //  2) Захват курсора (переключатель Shift): одно нажатие — камера управляется движением мыши,
+  //     цель становится прицелом в центре экрана; повторное нажатие Shift или Esc — снова свободный курсор.
   function refreshModeChip() {
     if (ui.fpsMode) setChip('chipMode', 'on', 'ОБЗОР МЫШЬЮ');
     else if (ui.shiftHeld && canPlay() && canvas.requestPointerLock) setChip('chipMode', 'warn', 'КЛИКНИТЕ');
@@ -2740,7 +2751,7 @@ function startGame(THREE) {
     ui.fpsMode = false;
     if (ui.shiftHeld && !ui.lockHintShown) {
       ui.lockHintShown = true;
-      toast('info', 'Захват курсора', 'Удерживайте Shift и кликните — браузер разрешает захват курсора только после клика.', 6500);
+      toast('info', 'Обзор мышью', 'Нажмите Shift — а если браузер попросит, кликните по экрану: захват курсора разрешается только после клика.', 6500);
     }
     refreshModeChip();
   }
@@ -2772,6 +2783,7 @@ function startGame(THREE) {
       ui.lockTime = performance.now(); ui.skipMove = true;
     } else {
       ui.fpsMode = false; ui.unlockTime = performance.now();
+      ui.shiftHeld = false;                       // захват снят (Esc или выход) — режим обзора выключен
     }
     refreshModeChip();
   });
@@ -2798,7 +2810,10 @@ function startGame(THREE) {
   window.addEventListener('keydown', (e) => {
     keys[e.code] = true;
     if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
-    if (e.key === 'Shift') { if (!ui.shiftHeld) enterFpsMode(); return; }   // удержание Shift — захват курсора и обзор мышью
+    if (e.key === 'Shift') {                                // Shift — переключатель: одно нажатие включает обзор мышью, второе — возвращает курсор
+      if (!e.repeat) { if (ui.shiftHeld) exitFpsMode(); else enterFpsMode(); }
+      return;
+    }
     if (e.repeat) return;
     if (e.code === 'KeyE') { if (canPlay()) useHovered(); }
     else if (e.code === 'KeyM') toggleMute();
@@ -2810,10 +2825,7 @@ function startGame(THREE) {
       else if (state.started && performance.now() - ui.unlockTime > 400) { if (state.paused) tryResume(); else pause(); }
     }
   });
-  window.addEventListener('keyup', (e) => {
-    keys[e.code] = false;
-    if (e.key === 'Shift') exitFpsMode();
-  });
+  window.addEventListener('keyup', (e) => { keys[e.code] = false; });   // отпускание Shift ничего не выключает — режим переключается нажатием
   window.addEventListener('blur', () => {
     for (const k of Object.keys(keys)) keys[k] = false;
     ui.dragLook = false;                              // если кнопку мыши отпустили вне окна — обзор не залипает
@@ -2835,7 +2847,7 @@ function startGame(THREE) {
       if (performance.now() - ui.lockTime < 150) return;        // рывок мыши сразу после захвата курсора — игнорируем
       if (ui.skipMove) { ui.skipMove = false; return; }         // первое событие движения после захвата часто содержит ложное смещение
     }
-    const k = locked ? 0.0008 : 0.0012;   // снижена в ~2.8 раза: плавный обзор без дёрганья камеры
+    const k = locked ? 0.0016 : 0.0024;   // ×2 к прошлой правке: обзор живой, но без рывков
     player.yaw -= clamp(e.movementX || 0, -260, 260) * k;
     player.pitch = clamp(player.pitch - clamp(e.movementY || 0, -260, 260) * k, -1.45, 1.45);
   });
@@ -3101,10 +3113,8 @@ function startGame(THREE) {
   });
   document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
     const tab=b.dataset.tab; document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
-    $('labTask').classList.toggle('hidden',tab!=='task'); $('labSteps').classList.toggle('hidden',tab!=='steps'); $('labHelp').classList.toggle('hidden',tab!=='help');
+    $('labTask').classList.toggle('hidden',tab!=='task'); $('labSteps').classList.toggle('hidden',tab!=='steps');
   }));
-  const helpMarkup = '<h3>Управление</h3><p>WASD — движение · Пробел — бег · стрелки или перетаскивание — обзор · E или щелчок — действие · H — подсказка · T — сценарий · Esc — пауза.</p><p>Удерживайте Shift для обзора мышью. В экзамене подсказки отключены.</p>';
-  $('labHelp').innerHTML = helpMarkup;
   $('btnStart').addEventListener('click', beginTraining);
   $('btnResume').addEventListener('click', tryResume);
   $('btnPauseScenario').addEventListener('click', openScenarioModal);

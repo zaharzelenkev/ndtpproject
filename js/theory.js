@@ -183,8 +183,7 @@
         </div>
         <div class="spec-quick"><span>Быстрый выбор:</span>${SPECTRUM_QUICK.map((q) => `<button type="button" class="${q === nm ? 'on' : ''}" data-widget-jump="${q}">${q} нм</button>`).join('')}</div>
         <div class="spectrum-scale"><span>УФ · 180–380 нм</span><span>ВИДИМОЕ · 380–780 нм — половина шкалы</span><span>ИК · 780–10600 нм</span></div>
-        <div class="wout" data-widget-out>${spectrumText(nm)}</div>
-        <div class="wrow"><button class="btn small" type="button" data-action="widget-check">Проверить понимание</button></div>`;
+        <div class="wout" data-widget-out>${spectrumText(nm)}</div>`;
     } else if (t.widget === 'resonator') {
       const power = s.power == null ? 50 : s.power;
       const type = s.type || 'solid';
@@ -197,8 +196,7 @@
           <div class="wrow"><label for="pump-${id}">Мощность накачки</label><input id="pump-${id}" type="range" min="0" max="100" value="${power}" data-viz-ctl="power"><output data-viz-out="power">Накачка ${power}% (порог 30%)</output></div>
           <div class="viz-stage"><canvas width="640" height="300" aria-label="Симулятор накачки лазера"></canvas></div>
         </div>
-        <div class="wout" data-widget-out>${resonatorText(power)}</div>
-        <div class="wrow"><button class="btn small" type="button" data-action="widget-check">Проверить понимание</button></div>`;
+        <div class="wout" data-widget-out>${resonatorText(power)}</div>`;
     } else if (t.widget === 'classes') {
       const cls = String(s.class || '1');
       body = `
@@ -220,8 +218,7 @@
               </div>
             </div>`).join('')}
         </div>
-        <div class="wout" data-widget-out>${classText(cls)}</div>
-        <div class="wrow"><button class="btn small" type="button" data-action="widget-check">Проверить понимание</button></div>`;
+        <div class="wout" data-widget-out>${classText(cls)}</div>`;
     } else if (t.widget === 'eye') {
       const nm = Number(s.nm || 1064);
       body = `
@@ -231,31 +228,30 @@
           </span></div>
           <div class="viz-stage"><canvas width="640" height="320" aria-label="Схема глаза с подписанной оптическими средами"></canvas></div>
         </div>
-        <div class="wout" data-widget-out>${eyeText(nm)}</div>
-        <div class="wrow"><button class="btn small" type="button" data-action="widget-check">Проверить понимание</button></div>`;
+        <div class="wout" data-widget-out>${eyeText(nm)}</div>`;
     } else if (t.widget === 'ppe') {
       const selected = s.selected || [];
       const choices = [['glasses','Защитные очки'],['shield','Лицевой щиток'],['gloves','Перчатки'],['coat','Специальная одежда'],['hood','Вытяжная вентиляция']];
-      body = `<div class="ppe-choices">${choices.map(([v,l])=>`<label><input type="checkbox" data-ppe="${v}" ${selected.includes(v)?'checked':''}> ${l}</label>`).join('')}</div><div class="wout" data-widget-out>Отметьте все СИЗ, которые предусмотрены СанПиН (п. 122). Вытяжная вентиляция — коллективное, а не индивидуальное средство защиты.</div><div class="wrow"><button class="btn small" type="button" data-action="widget-check">Проверить понимание</button></div>`;
+      body = `<div class="ppe-choices">${choices.map(([v,l])=>`<label><input type="checkbox" data-ppe="${v}" ${selected.includes(v)?'checked':''}> ${l}</label>`).join('')}</div><div class="wout" data-widget-out>Отметьте все СИЗ, которые предусмотрены СанПиН (п. 122). Вытяжная вентиляция — коллективное, а не индивидуальное средство защиты.</div>`;
     } else if (t.widget === 'goggles') {
-      body = `<div class="wrow"><label for="laser-${id}">Лазер</label><select id="laser-${id}" data-widget-select="laser"><option value="10600">CO₂ · 10600 нм</option><option value="1064" selected>Волоконный · 1064 нм</option><option value="450">Диодный · 450 нм</option></select></div><div class="wrow"><label for="goggles-${id}">Маркировка очков</label><select id="goggles-${id}" data-widget-select="goggles"><option value="10600">10600 нм</option><option value="1064" selected>1064 нм</option><option value="450">450 нм</option></select></div><div class="wout" data-widget-out>${goggleText(s.laser || '1064',s.goggles || '1064')}</div><div class="wrow"><button class="btn small" type="button" data-action="widget-check">Проверить подбор</button></div>`;
+      body = `<div class="wrow"><label for="laser-${id}">Лазер</label><select id="laser-${id}" data-widget-select="laser"><option value="10600">CO₂ · 10600 нм</option><option value="1064" selected>Волоконный · 1064 нм</option><option value="450">Диодный · 450 нм</option></select></div><div class="wrow"><label for="goggles-${id}">Маркировка очков</label><select id="goggles-${id}" data-widget-select="goggles"><option value="10600">10600 нм</option><option value="1064" selected>1064 нм</option><option value="450">450 нм</option></select></div><div class="wout" data-widget-out>${goggleText(s.laser || '1064',s.goggles || '1064')}</div>`;
     } else if (t.widget === 'room') {
       const choice=s.group||'room';
       const groups={room:['Помещение','Несгораемые материалы с матовой поверхностью стен и выгородок; свободные расстояния у оборудования III–IV класса: 1,5 м / 2 м спереди и 1 м у задних и боковых сторон при наличии дверей или съёмных панелей.','СанПиН, пп. 102–105'],beam:['Зона луча','Защитный кожух, блокировки, ограничитель или поглотитель пучка; не размещайте зеркальные предметы и не выполняйте визуальную юстировку без СИЗ.','СанПиН, пп. 67–74, 88–97, 114'],people:['Персонал','Обучение, инструктаж и проверка знаний; к обслуживанию допускаются лица не моложе 18 лет, прошедшие медосмотр.','СанПиН, пп. 110–111, 128'],signs:['Знаки','Знак лазерной опасности W10 и сигнализация на двери; знак на входе относится ко всему помещению.','СанПиН, п. 109; ГОСТ 12.4.026-2015, п. 6.2.2']};
-      body=`<div class="seg">${Object.entries(groups).map(([v,x])=>`<button type="button" class="${choice===v?'on':''}" data-room="${v}">${x[0]}</button>`).join('')}</div><div class="wout" data-widget-out><b>${groups[choice][0]}</b><span>${groups[choice][1]}</span><small>${groups[choice][2]}</small></div><div class="wrow"><button class="btn small" type="button" data-action="widget-check">Проверить понимание</button></div>`;
+      body=`<div class="seg">${Object.entries(groups).map(([v,x])=>`<button type="button" class="${choice===v?'on':''}" data-room="${v}">${x[0]}</button>`).join('')}</div><div class="wout" data-widget-out><b>${groups[choice][0]}</b><span>${groups[choice][1]}</span><small>${groups[choice][2]}</small></div>`;
     } else if (t.widget === 'emergency' || t.widget === 'actions') {
       const actions={eye:['Подозрение на облучение глаза','Остановите лазер, не трите глаз, немедленно обратитесь к офтальмологу и сообщите руководителю.'],smoke:['Дым или возгорание','Остановите лазер, сообщите 101/112; тушите небольшой очаг подходящим огнетушителем только если путь к выходу свободен, иначе эвакуируйтесь.'],cooling:['Отказ охлаждения','Немедленно остановите лазер. Не возобновляйте работу, пока неисправность не устранена.'],shock:['Поражение током','Не касаясь пострадавшего под напряжением, обесточьте установку; вызовите 103 и окажите обученную первую помощь.'],reflection:['Опасное отражение','Остановите лазер, устраните отражающий предмет и установите поглотитель/экран до возобновления работы.']};
       const choice=s.action||'eye';
-      body=`<div class="wrow"><label for="action-${id}">Ситуация</label><select id="action-${id}" data-widget-select="action">${Object.entries(actions).map(([v,x])=>`<option value="${v}" ${choice===v?'selected':''}>${x[0]}</option>`).join('')}</select></div><div class="wout" data-widget-out><b>${actions[choice][0]}</b><span>${actions[choice][1]}</span></div><div class="wrow"><button class="btn small" type="button" data-action="widget-check">Я запомнил порядок</button></div>`;
+      body=`<div class="wrow"><label for="action-${id}">Ситуация</label><select id="action-${id}" data-widget-select="action">${Object.entries(actions).map(([v,x])=>`<option value="${v}" ${choice===v?'selected':''}>${x[0]}</option>`).join('')}</select></div><div class="wout" data-widget-out><b>${actions[choice][0]}</b><span>${actions[choice][1]}</span></div>`;
     } else if (t.widget === 'checklist') {
       const steps=['Вытяжная вентиляция включена','Система охлаждения проверена','Заготовка входит в перечень разрешённых материалов','Защитные очки соответствуют длине волны','Крышка или экран закрыты; дверь с блокировкой закрыта'];
-      body=`<div class="checklist-widget">${steps.map((x,i)=>`<label><input type="checkbox" data-check-step="${i}" ${(s.steps||[]).includes(i)?'checked':''}> ${x}</label>`).join('')}</div><div class="wout" data-widget-out>Выполнено: ${(s.steps||[]).length} из ${steps.length}. Это учебный список; при работе следуйте руководству конкретного станка.</div><div class="wrow"><button class="btn small" type="button" data-action="widget-check">Проверить чек-лист</button></div>`;
+      body=`<div class="checklist-widget">${steps.map((x,i)=>`<label><input type="checkbox" data-check-step="${i}" ${(s.steps||[]).includes(i)?'checked':''}> ${x}</label>`).join('')}</div><div class="wout" data-widget-out>Выполнено: ${(s.steps||[]).length} из ${steps.length}. Это учебный список; при работе следуйте руководству конкретного станка.</div>`;
     } else if (t.widget === 'order') {
       const steps=['Завершить программу и выключить лазер','Дать трубке остыть; затем выключить чиллер','Проветрить помещение и выключить вытяжку','Убрать заготовку, СИЗ и инструмент','Сделать запись в журнале и закрыть дверь'];
       const done=s.order||[];
-      body=`<p>Нажимайте пункты в правильной последовательности:</p><div class="order-widget">${steps.map((x,i)=>`<button type="button" class="${done.includes(i)?'selected':''}" data-order-step="${i}" ${done.includes(i)?'disabled':''}><span>${done.includes(i)?done.indexOf(i)+1:'·'}</span>${x}</button>`).join('')}</div><div class="wout" data-widget-out>${done.length?`Выбрано ${done.length} из ${steps.length} шагов. Напоминание: вентилятор и охлаждение выключают после лазера в соответствии с руководством.`:'Сначала остановите излучение. Порядок выключения сверяйте с руководством станка.'}</div><div class="wrow"><button class="btn small" type="button" data-action="widget-check">Проверить порядок</button><button class="btn small" type="button" data-action="widget-reset">Сбросить порядок</button></div>`;
+      body=`<p>Нажимайте пункты в правильной последовательности:</p><div class="order-widget">${steps.map((x,i)=>`<button type="button" class="${done.includes(i)?'selected':''}" data-order-step="${i}" ${done.includes(i)?'disabled':''}><span>${done.includes(i)?done.indexOf(i)+1:'·'}</span>${x}</button>`).join('')}</div><div class="wout" data-widget-out>${done.length?`Выбрано ${done.length} из ${steps.length} шагов. Напоминание: вентилятор и охлаждение выключают после лазера в соответствии с руководством.`:'Сначала остановите излучение. Порядок выключения сверяйте с руководством станка.'}</div><div class="wrow"><button class="btn small" type="button" data-action="widget-reset">Сбросить порядок</button></div>`;
     } else {
-      body=`<div class="wout">Изучите материал темы, затем подтвердите выполнение интерактивного задания.</div><div class="wrow"><button class="btn small" type="button" data-action="widget-check">Отметить задание</button></div>`;
+      body=`<div class="wout">Изучите материал темы, затем подтвердите выполнение интерактивного задания.</div>`;
     }
     return `<section class="widget" data-widget-topic="${id}"><h3>${esc(t.widgetTitle)}</h3><p class="wdesc">${esc(t.widgetDesc)}</p>${body}</section>`;
   }
@@ -321,6 +317,7 @@
     renderNav();
     content.innerHTML=`<header class="card"><div class="topic-head"><span class="num">ТЕМА ${String(t.num).padStart(2,'0')}</span><div><h2>${esc(t.title)}</h2><p>${esc(t.summary)}</p></div><span class="badge topic-status" data-topic-status>${state.done?'Изучено':state.read?'Прочитано':'Не начато'}</span></div><nav class="lesson-steps" aria-label="Три шага темы"><a href="#topic-text"><b>1</b><span><strong>Прочитать</strong><small>Изучить объяснение</small></span></a><a href="#topic-widget"><b>2</b><span><strong>Увидеть</strong><small>Схема или модель</small></span></a><a href="#topic-check"><b>3</b><span><strong>Решить</strong><small>Проверить себя</small></span></a></nav></header><section id="topic-text" class="card prose"><div class="lesson-stage"><span>ШАГ 1</span><h3>Прочитать</h3><p>Ключевые понятия и правила темы</p></div>${t.html}</section><div class="src-list">${sourceLinks(t.sources)}</div><div id="topic-widget"><div class="lesson-stage"><span>ШАГ 2</span><h3>Увидеть</h3><p>Изучите схему и поэкспериментируйте с параметрами</p></div>${widgetHtml(t)}</div><div id="topic-check"><div class="lesson-stage"><span>ШАГ 3</span><h3>Решить</h3><p>Ответьте на вопросы и закрепите материал</p></div>${renderCheck(t)}</div><footer class="topic-foot"><button type="button" class="btn" data-action="topic-prev" ${t.num===1?'disabled':''}>← Предыдущая тема</button><span class="note" data-topic-completion>${state.done?'Тема зачтена. Отличная работа!':'Прочитайте материал, изучите схему и решите 2 задания.'}</span><button type="button" class="btn" data-action="topic-next">Следующая тема →</button></footer>`;
     updateWidgetOut();
+    autoCompleteWidget();
     if (NDTP.viz) {
       NDTP.viz.mount(content);                       // запуск Canvas-анимаций темы
       // восстановление состояния виджетов после перерисовки темы
@@ -340,7 +337,7 @@
     if(bar) bar.style.width=`${sc.pct}%`;
     if(note) note.textContent=`Прочитано ${sc.read}; полностью завершено ${sc.done}.`;
   }
-  function markWidgetDone() {
+  function widgetStatus() {
     const t=topic(currentId), s=widgetState[currentId]||{};
     let ok=false, msg='';
     switch(t.widget){
@@ -349,20 +346,32 @@
       case 'classes': {const visited=(s.visited||[]).map(String); ok=['1','2','3R','3B','4'].every(c=>visited.includes(c)); msg='Изучите все пять классов: переключите карточки 1, 2, 3R, 3B и 4.'; break;}
       case 'eye': ok=Number(s.nm||1064)===10600; msg='Выберите CO₂-лазер 10600 нм: он поглощается роговицей.'; break;
       case 'ppe': {const selected=s.selected||[]; ok=['glasses','shield','gloves','coat'].every(x=>selected.includes(x))&&!selected.includes('hood'); msg='СИЗ по СанПиН, п. 122: очки, щиток, защита рук и специальная одежда. Вытяжка — коллективная защита.';break;}
-      case 'goggles': ok=String(s.laser||'1064')===String(s.goggles||'1064'); msg='Сначала подберите очки с маркировкой по выбранной длине волны.';break;
+      case 'goggles': ok=s.laser!=null && s.goggles!=null && String(s.laser)===String(s.goggles); msg='Сначала подберите очки с маркировкой по выбранной длине волны.';break;
       case 'room': ok=!!s.group; msg='Выберите и изучите одну из групп требований.';break;
       case 'emergency': case 'actions': ok=!!s.action; msg='Выберите нештатную ситуацию и ознакомьтесь с алгоритмом.';break;
       case 'checklist': ok=(s.steps||[]).length===5; msg='Отметьте все пять пунктов предпускового осмотра.';break;
       case 'order': ok=JSON.stringify(s.order||[])===JSON.stringify([0,1,2,3,4]); msg='Соблюдайте порядок: лазер → остывание и чиллер → вентиляция → уборка → журнал.';break;
       default: ok=true;
     }
-    if(!ok){UI.toast('warn','Задание ещё не выполнено',msg);return;}
+    return { ok, msg };
+  }
+  function markWidgetDone() {
+    const s=widgetState[currentId]||{};
+    const status=widgetStatus();
+    if(!status.ok){UI.toast('warn','Задание ещё не выполнено',status.msg);return;}
     s.widgetDone=true;
     Store.setTheoryRead(currentId);
     UI.toast('ok','Интерактивное задание выполнено','Теперь ответьте на два вопроса самопроверки.');
     const st=$('[data-topic-status]'); if(st) st.textContent='Прочитано';
     const comp=$('[data-topic-completion]');if(comp)comp.textContent='Задание выполнено. Осталось правильно ответить на 2 вопроса.';
     renderNav(); updateProgress();
+  }
+  // Кнопки «Проверить понимание» в ШАГе 2 больше нет: задание засчитывается автоматически,
+  // как только состояние виджета выполняет условие (визуализация, чек-лист, выбор и т.д.).
+  function autoCompleteWidget() {
+    const s = widgetState[currentId] || {};
+    if (s.widgetDone) return;
+    if (widgetStatus().ok) markWidgetDone();
   }
 
   function submitCheck() {
@@ -414,6 +423,7 @@
       const s=widgetState[currentId];s.steps=$$('[data-check-step]:checked').map(x=>Number(x.dataset.checkStep));
       updateWidgetOut();
     }
+    autoCompleteWidget();
   }
 
   // Синхронизация Canvas-виджетов с состоянием темы
@@ -424,6 +434,7 @@
     if (d.key != null) s[d.key] = d.value;
     if (d.state) Object.keys(d.state).forEach((k) => { s[k] = d.state[k]; });
     updateWidgetOut();
+    autoCompleteWidget();
   });
 
   // Наведение и клики по спектральной шкале
@@ -433,6 +444,7 @@
     const slider = content.querySelector('[data-widget-range="nm"]');
     if (slider) slider.value = s.nm;
     updateWidgetOut();
+    autoCompleteWidget();
   }
   content.addEventListener('mousemove', (e) => {
     const bar = e.target.closest && e.target.closest('.spec-pw');
@@ -463,7 +475,6 @@
     const bar=e.target.closest('.spec-pw');
     if(bar && e.clientX!=null){const r=bar.getBoundingClientRect();if(r.width)spectrumJump(specNm(((e.clientX-r.left)/r.width)*100));return;}
     const action=e.target.closest('[data-action]');if(!action)return;
-    if(action.dataset.action==='widget-check'){markWidgetDone();return;}
     if(action.dataset.action==='widget-reset'){widgetState[currentId].order=[];renderTopic(currentId);return;}
     if(action.dataset.action==='check-submit'){submitCheck();return;}
     if(action.dataset.action==='check-retry'){retryCheck();return;}

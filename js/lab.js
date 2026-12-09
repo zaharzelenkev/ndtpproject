@@ -476,7 +476,7 @@ function startGame(THREE) {
       fillText(ctx, 'ЛАЗЕР', w / 2, h * 0.9, { size: h * 0.13, weight: 900, color: '#111', align: 'center' });
     }, { y: 0.72, z: -0.0265, ry: Math.PI });
     signPlane(scene, 0.5, 0.16, 800, (ctx, w, h) => {
-      ctx.fillStyle = '#0f7a3d'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#0b4f33'; ctx.fillRect(0, 0, w, h);
       fillText(ctx, 'ВЫХОД', w / 2, h / 2, { size: h * 0.6, weight: 800, color: '#fff', align: 'center', base: 'middle' });
     }, { x: 4.7, y: 2.42, z: hd - 0.012, ry: Math.PI, lit: true });
 
@@ -498,7 +498,7 @@ function startGame(THREE) {
     box(cg, 1.0, 2.1, 0.05, M.grey, 0, 1.05, 2.58, false);
     box(cg, 0.6, 0.03, 0.3, M.led, 0, 2.77, 1.3, false);
     signPlane(cg, 0.5, 0.16, 800, (ctx, w, h) => {
-      ctx.fillStyle = '#0f7a3d'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#0b4f33'; ctx.fillRect(0, 0, w, h);
       fillText(ctx, 'ВЫХОД', w / 2, h / 2, { size: h * 0.6, weight: 800, color: '#fff', align: 'center', base: 'middle' });
     }, { y: 2.35, z: 2.59, ry: Math.PI, lit: true });
     const cl = new THREE.PointLight(0xfff1d6, 3, 5, 2); cl.position.set(0, 2.5, 1.3); cg.add(cl);
@@ -599,7 +599,7 @@ function startGame(THREE) {
 
   function drawGlassesPoster(ctx, w, h) {
     ctx.fillStyle = '#f3f5f6'; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = '#0f7a4a'; ctx.fillRect(0, 0, w, h * 0.2);
+    ctx.fillStyle = '#0b4f33'; ctx.fillRect(0, 0, w, h * 0.2);
     fillText(ctx, 'ЗАЩИТА ГЛАЗ', w / 2, h * 0.085, { size: w * 0.085, weight: 800, color: '#fff', align: 'center' });
     fillText(ctx, 'ПО ДЛИНЕ ВОЛНЫ', w / 2, h * 0.16, { size: w * 0.065, weight: 800, color: '#fff', align: 'center' });
     const rows = [['450 нм', 'маркировка 450 нм', 'диодный лазер', '#ff9a2e'], ['1064 нм', 'маркировка 1064 нм', 'волоконный лазер', '#3ddc84'], ['10600 нм', 'маркировка 10600 нм', 'CO₂-лазер', '#cfe6f7']];
@@ -615,13 +615,13 @@ function startGame(THREE) {
 
   function drawFirstAidPoster(ctx, w, h) {
     ctx.fillStyle = '#f3f5f6'; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = '#0f7a4a'; ctx.fillRect(0, 0, w, h * 0.2);
+    ctx.fillStyle = '#0b4f33'; ctx.fillRect(0, 0, w, h * 0.2);
     fillText(ctx, 'ПЕРВАЯ ПОМОЩЬ', w / 2, h * 0.085, { size: w * 0.078, weight: 800, color: '#fff', align: 'center' });
     fillText(ctx, 'ПРИ ПОРАЖЕНИИ ЛАЗЕРОМ', w / 2, h * 0.16, { size: w * 0.052, weight: 800, color: '#fff', align: 'center' });
     const items = ['Отключите лазер (аварийный стоп)', 'Не трите глаза и не смотрите на свет', 'Промойте глаза чистой водой', 'Вызовите врача-офтальмолога', 'Сообщите руководителю работ'];
     items.forEach((it, i) => {
       const y = h * (0.31 + i * 0.125);
-      ctx.fillStyle = '#0f7a4a'; ctx.fillRect(w * 0.08, y - w * 0.05, w * 0.05, w * 0.05);
+      ctx.fillStyle = '#0b4f33'; ctx.fillRect(w * 0.08, y - w * 0.05, w * 0.05, w * 0.05);
       ctx.fillStyle = '#fff'; ctx.fillRect(w * 0.1, y - w * 0.042, w * 0.01, w * 0.034); ctx.fillRect(w * 0.093, y - w * 0.035, w * 0.024, w * 0.01);
       fillText(ctx, it, w * 0.17, y - w * 0.01, { size: w * 0.048, weight: 600, color: '#1c2228' });
     });
@@ -725,7 +725,7 @@ function startGame(THREE) {
       ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = '#0f9d58'; ctx.fillRect(w * 0.38, h * 0.1, w * 0.24, h * 0.8); ctx.fillRect(w * 0.1, h * 0.38, w * 0.8, h * 0.24);
     }, { z: -0.061, ry: Math.PI });
-    labelPlate(scene, 'АПТЕЧКА', 0.3, 0.07, 2.4, 1.72, 5.985, { ry: Math.PI, bg: '#0f7a4a' });
+    labelPlate(scene, 'АПТЕЧКА', 0.3, 0.07, 2.4, 1.72, 5.985, { ry: Math.PI, bg: '#0b4f33' });
 
     // настенные часы (показывают реальное время)
     const clock = new THREE.Group(); clock.position.set(-0.4, 2.45, -5.985); scene.add(clock);
@@ -2573,6 +2573,14 @@ function startGame(THREE) {
       const sc = SCENARIOS[id];
       const b = document.createElement('button'); b.type = 'button'; b.className = 'sc-card' + (id === state.scenario ? ' sel' : '');
       const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = sc.tag; tag.style.background = sc.tagColor;
+      // контраст подписи: на светлый фон — тёмный (графитовый) текст, на тёмный — светлый
+      if (sc.tagColor) {
+        const hex = sc.tagColor.replace('#', '');
+        if (hex.length === 6) {
+          const lum = (0.2126 * parseInt(hex.slice(0, 2), 16) + 0.7152 * parseInt(hex.slice(2, 4), 16) + 0.0722 * parseInt(hex.slice(4, 6), 16)) / 255;
+          tag.style.color = lum > 0.55 ? '#131a15' : '#f4f8f4';
+        }
+      }
       const h = document.createElement('h3'); h.textContent = sc.title;
       const p = document.createElement('p'); p.textContent = sc.desc;
       b.append(tag, h, p);
@@ -2808,6 +2816,7 @@ function startGame(THREE) {
   });
   window.addEventListener('blur', () => {
     for (const k of Object.keys(keys)) keys[k] = false;
+    ui.dragLook = false;                              // если кнопку мыши отпустили вне окна — обзор не залипает
     if (ui.shiftHeld) exitFpsMode();
   });
   // Движение мыши: запоминаем положение курсора; при захвате — обзор, при свободном курсоре — обзор перетаскиванием
@@ -2826,7 +2835,7 @@ function startGame(THREE) {
       if (performance.now() - ui.lockTime < 150) return;        // рывок мыши сразу после захвата курсора — игнорируем
       if (ui.skipMove) { ui.skipMove = false; return; }         // первое событие движения после захвата часто содержит ложное смещение
     }
-    const k = locked ? 0.0022 : 0.0034;
+    const k = locked ? 0.0008 : 0.0012;   // снижена в ~2.8 раза: плавный обзор без дёрганья камеры
     player.yaw -= clamp(e.movementX || 0, -260, 260) * k;
     player.pitch = clamp(player.pitch - clamp(e.movementY || 0, -260, 260) * k, -1.45, 1.45);
   });

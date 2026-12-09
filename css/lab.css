@@ -5,8 +5,8 @@
 #page-lab { padding: 0; }
 #page-lab.active { display: block; position: fixed; inset: var(--topbar-h) 0 0 0; }
 #labWrap {
-  --panel: color-mix(in srgb, var(--surface) 78%, transparent);
-  --panel-strong: color-mix(in srgb, var(--surface) 94%, transparent);
+  --panel: color-mix(in srgb, var(--surface) 62%, transparent);
+  --panel-strong: color-mix(in srgb, var(--surface) 84%, transparent);
   position: absolute; inset: 0; overflow: hidden; background: #05080c;
   user-select: none; -webkit-user-select: none;
 }
@@ -35,12 +35,16 @@
 .brand { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
 #quest {
-  position: absolute; left: 14px; top: 14px; width: 372px; max-height: calc(100% - 28px);
-  padding: 13px 15px 12px; pointer-events: auto; display: flex; flex-direction: column; gap: 0;
+  position: absolute; left: 14px; top: 14px; width: 344px; max-height: calc(100% - 28px);
+  padding: 11px 13px 11px; pointer-events: auto; display: flex; flex-direction: column; gap: 0;
+  overflow: hidden;   /* панель прокручивается внутри себя — кнопки не уезжают за её пределы */
 }
+/* верх и низ панели не сжимаются — сжимается и прокручивается только текстовая часть */
+#quest .tabs, #quest .tab-body + #objective, #quest #objective, #quest .safety,
+#quest .glasses-row, #quest .row-btns, #quest .scenario-btn { flex: none; }
 .scenario-btn {
-  margin-top: 7px; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 9px 12px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  margin-top: 6px; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   color: var(--text); background: linear-gradient(180deg, var(--accent-soft), transparent);
   font-weight: 600; text-align: left; cursor: pointer;
 }
@@ -54,12 +58,12 @@
 }
 .tabs { display: flex; gap: 4px; margin-top: 10px; }
 .tab {
-  flex: 1; padding: 7px 6px; border-radius: 9px; border: 1px solid transparent; background: transparent;
-  color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer;
+  flex: 1; padding: 6px 5px; border-radius: 9px; border: 1px solid transparent; background: transparent;
+  color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
 }
 .tab:hover { color: var(--text); background: var(--surface2); }
 .tab.active { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
-.tab-body { margin-top: 10px; flex: 0 1 auto; min-height: 0; overflow-y: auto; font-size: 13px; line-height: 1.45; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+.tab-body { margin-top: 8px; flex: 1 1 auto; min-height: 0; overflow-y: auto; font-size: 12.5px; line-height: 1.45; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
 #labTask { display: grid; gap: 8px; }
 #labTask h3 { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 4px 0 2px; }
 #labTask p { color: var(--text); }
@@ -108,9 +112,9 @@
 .row-btns button[disabled] { opacity: 0.45; cursor: not-allowed; }
 .row-btns button.pulse { border-color: var(--warn); box-shadow: 0 0 0 2px var(--warn-soft); }
 
-#status { position: absolute; right: 14px; top: 14px; padding: 10px 13px; display: grid; gap: 6px; min-width: 250px; pointer-events: auto; }
-.chip { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
-.chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--faint); box-shadow: none; flex: none; }
+#status { position: absolute; right: 14px; top: 14px; padding: 8px 11px; display: grid; gap: 4px; min-width: 214px; pointer-events: auto; }
+.chip { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); box-shadow: none; flex: none; }
 .chip.on .dot { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
 .chip.warn .dot { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
 .chip.bad .dot { background: var(--bad); box-shadow: 0 0 8px var(--bad); }

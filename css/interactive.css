@@ -1,2 +1,141 @@
 /* Дополнительные элементы интерактивного обучения */
 .resonator-diagram{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.5vw,18px);flex-wrap:wrap;padding:18px 8px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.resonator-diagram>span{display:grid;place-items:center;min-width:94px;min-height:60px;padding:9px;background:var(--surface2);border:1px solid var(--line-strong);border-radius:9px;text-align:center;font-size:12px}.resonator-diagram .active-medium{border-color:var(--accent);color:var(--accent)}.resonator-diagram .beam-out{border-color:var(--warn);color:var(--warn)}.resonator-diagram>b{color:var(--accent);font-size:20px}.eye-figure{position:relative;height:90px;margin:14px 0;background:linear-gradient(90deg,transparent 0 32%,rgba(80,170,205,.16) 32% 100%);border:1px solid var(--line);border-radius:10px;overflow:hidden}.eye-ray{position:absolute;left:8%;right:12%;top:50%;height:3px;background:#f0443e;box-shadow:0 0 13px #f0443e}.eye-lens{position:absolute;left:32%;top:18px;width:56px;height:56px;border:3px solid #8dddf2;border-radius:50%;background:rgba(60,151,178,.13)}.eye-label{position:absolute;right:10px;top:36px;color:var(--text);font-size:12px}.ppe-choices,.checklist-widget{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.ppe-choices label,.checklist-widget label{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:9px;cursor:pointer}.ppe-choices input,.checklist-widget input{accent-color:var(--accent);margin-top:3px}.order-widget{display:grid;gap:7px}.order-widget button{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:9px;text-align:left;cursor:pointer}.order-widget button:hover{border-color:var(--accent)}.order-widget button.selected{border-color:var(--ok);background:var(--ok-soft)}.order-widget button>span{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--surface2);color:var(--accent);font-weight:700}.quiz-start>.card{min-width:0}.quiz-start .wrow{display:grid;grid-template-columns:minmax(76px,110px) minmax(0,1fr);align-items:center}.quiz-start .wrow label{min-width:0}.quiz-start .wrow select{width:100%;min-width:0;max-width:100%}.opt>span{min-width:0;overflow-wrap:anywhere}.quiz-session{display:grid;gap:14px}.quiz-session-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 16px 20px}.quiz-session-top .bar{position:absolute;left:16px;right:16px;bottom:8px;height:4px}.quiz-timer{font:700 14px var(--mono);color:var(--accent)}.qcard{display:grid;gap:14px}.qcard h2{font-size:20px;line-height:1.45}.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.case-box{padding:13px 15px;border:1px solid color-mix(in srgb,var(--warn) 50%,var(--line));background:var(--warn-soft);border-radius:11px}.case-box b{display:block;margin-bottom:5px;color:var(--warn)}.quiz-image{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#09131c}.quiz-image svg{display:block;width:100%;height:auto}.hotspot-scene{position:relative}.hotspot-layer{position:absolute;inset:0;z-index:2;pointer-events:none}.hotspot-layer .hs{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:2px solid white;background:rgba(223,66,57,.8);color:#fff;font-size:22px;font-weight:700;cursor:pointer;box-shadow:0 0 0 5px rgba(255,90,77,.22)}.hotspot-layer .hs.active{background:#27a977;box-shadow:0 0 0 5px rgba(55,205,146,.25)}.order-items{display:grid;gap:7px}.order-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--surface2);border:1px solid var(--line);border-radius:9px;color:var(--text);text-align:left;cursor:pointer}.order-item:hover{border-color:var(--accent)}.order-item b{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--surface);color:var(--accent)}.order-item.selected{border-color:var(--accent);background:var(--accent-soft)}.qactions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}.quiz-pager{display:flex;gap:6px;flex-wrap:wrap}.quiz-pager button{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);cursor:pointer}.quiz-pager button.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}.quiz-pager button.answered{box-shadow:inset 0 -3px var(--ok)}.quiz-result{display:grid;gap:16px}.quiz-score{display:flex;align-items:center;gap:16px}.quiz-score strong{font:700 56px var(--mono);color:var(--accent)}.quiz-review{display:grid;gap:10px}.review-item{padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}.review-item.correct{border-left:4px solid var(--ok)}.review-item.wrong{border-left:4px solid var(--bad)}.review-item>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.review-item p{margin-top:8px}.review-item small{display:block;color:var(--muted);margin-top:8px}.format-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.format-grid>div,.attempt-list>div{display:grid;gap:4px;padding:10px;background:var(--surface2);border-radius:9px}.format-grid span,.format-grid small,.attempt-list small{color:var(--muted);font-size:12px}.attempt-list{display:grid;gap:7px}.attempt-list>div{grid-template-columns:1fr auto;align-items:center}.attempt-list small{grid-column:1/-1}.bad-text{color:var(--bad)!important}.result-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.result-row span{color:var(--muted)}.result-row b{text-align:right}@media(max-width:700px){.qcard h2{font-size:18px}.quiz-score strong{font-size:44px}.format-grid{grid-template-columns:1fr}.hotspot-layer .hs{width:32px;height:32px;font-size:18px}}
+
+/* ==========================================================================
+   Разделённые карточки «слева — определение, справа — интерактивное окно»
+   и стили для Canvas-визуализаций теории (theory-viz.js)
+   ========================================================================== */
+.vsplit {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 18px;
+  align-items: stretch;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface2);
+  margin: 14px 0;
+}
+.vsplit-copy { display: grid; gap: 7px; align-content: start; }
+.vsplit-tag { font: 700 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.vsplit-copy h4 { margin: 0; font-size: 17px; line-height: 1.25; }
+.vsplit-copy p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; max-width: 50ch; }
+.vsplit-copy p b, .vsplit-copy p strong { color: var(--text); font-weight: 650; }
+.vsplit-facts { margin: 2px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.vsplit-facts li::marker { color: var(--accent); }
+.vsplit-stage { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.vsplit-ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.vsplit-ctl .wlabel { min-width: 118px; font-size: 13px; color: var(--muted); }
+.vsplit-ctl label { min-width: 0; flex: 1 1 200px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.vsplit-ctl label input[type="range"] { flex: 1; min-width: 110px; }
+.vsplit-ctl output, .viz-box output[data-viz-out] { font: 700 13px var(--mono); color: var(--accent); min-width: 92px; text-align: right; }
+.vsplit-stage canvas, .viz-stage canvas {
+  width: 100%; height: 300px; display: block;
+  border-radius: 10px; background: #0d141c; border: 1px solid var(--line);
+}
+@media (max-width: 900px) { .vsplit { grid-template-columns: 1fr; } }
+
+/* Блок-симулятор (накачка лазера, глаз) */
+.viz-box { display: grid; gap: 10px; padding: 14px; background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; }
+.viz-box .wrow { margin: 0; }
+.viz-box .wrow .wlabel { min-width: 150px; font-size: 13.5px; color: var(--muted); }
+
+/* ==========================================================================
+   Спектральная шкала СанПиН: видимый диапазон занимает половину шкалы,
+   УФ и ИК сжаты, чтобы точно попадать в 450/532/650/1064/10600 нм
+   ========================================================================== */
+.spectrum.spec-pw { height: 58px; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; cursor: crosshair; }
+.spec-pw .band { position: absolute; top: 0; bottom: 0; }
+.spec-pw .band.uv   { background: linear-gradient(90deg, #4c1d95, #7c3aed 55%, #c084fc); }
+.spec-pw .band.vis  { background: linear-gradient(90deg, #6d28d9, #2563eb 18%, #06b6d4 36%, #22c55e 52%, #eab308 68%, #f97316 84%, #ef4444); }
+.spec-pw .band.ir   { background: linear-gradient(90deg, #7c4a2d, #4a2c1b 45%, #1c110a); }
+.spec-pw .tick { position: absolute; top: 0; bottom: 0; width: 0; cursor: pointer; z-index: 2; }
+.spec-pw .tick::before { content: ""; position: absolute; left: -0.5px; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.6); }
+.spec-pw .tick b {
+  position: absolute; left: 0; bottom: 4px; transform: translateX(-50%);
+  font: 700 10px var(--mono); color: #fff; background: rgba(8,12,18,.78);
+  border: 1px solid rgba(255,255,255,.22); border-radius: 4px; padding: 1px 5px;
+  white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.8);
+}
+.spec-pw .tick.edge b { transform: translateX(-86%); }
+.spec-pw .tick:hover b { background: var(--accent); color: #04121a; border-color: transparent; }
+.spec-pw .mark { z-index: 3; }
+.spec-tip {
+  position: absolute; top: 4px; transform: translateX(-50%); z-index: 4;
+  background: rgba(8,12,18,.94); color: var(--text); border: 1px solid var(--line-strong);
+  font: 700 11px var(--mono); padding: 2px 7px; border-radius: 6px; white-space: nowrap; pointer-events: none;
+}
+.spec-quick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 9px; font-size: 12.5px; color: var(--muted); }
+.spec-quick button {
+  padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--text); font: 600 12px var(--mono); cursor: pointer;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.spec-quick button:hover { border-color: var(--accent); color: var(--accent); }
+.spec-quick button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.spectrum-scale { position: relative; height: 15px; margin-top: 4px; font: 11px var(--mono); color: var(--muted); }
+.spectrum-scale span { position: absolute; top: 0; white-space: nowrap; }
+.spectrum-scale span:nth-child(1) { left: 0; }
+.spectrum-scale span:nth-child(2) { left: 12%; width: 50%; text-align: center; color: var(--text); font-weight: 700; }
+.spectrum-scale span:nth-child(3) { right: 0; }
+
+/* ==========================================================================
+   Интерактивные карточки классов опасности лазеров
+   ========================================================================== */
+.class-widget { display: grid; gap: 14px; }
+.class-picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.class-picker button {
+  display: grid; gap: 2px; justify-items: center; padding: 10px 4px;
+  border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface);
+  color: var(--muted); cursor: pointer; text-align: center; transition: border-color .15s, background .15s;
+}
+.class-picker button b { font: 800 18px var(--mono); color: var(--text); }
+.class-picker button small { font-size: 10.5px; line-height: 1.2; }
+.class-picker button:hover { border-color: var(--accent); }
+.class-picker button.on { border-color: var(--accent); background: var(--accent-soft); }
+.class-picker button.on b { color: var(--accent); }
+.class-pane { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 14px; align-items: start; }
+.class-zone { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+.class-zone h5 { margin: 0 0 9px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.class-art { border-radius: 8px; background: #0d141c; border: 1px solid var(--line); overflow: hidden; }
+.class-art svg { display: block; width: 100%; height: auto; }
+.class-zone .def { margin: 10px 0 0; font-size: 13px; color: var(--text); line-height: 1.5; }
+.class-zone .ex { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.class-zone .ex b { color: var(--text); }
+.ppe-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.ppe-list li { display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: start; }
+.ppe-list b { display: block; font-size: 13px; line-height: 1.3; }
+.ppe-list small { display: block; color: var(--muted); font-size: 12px; line-height: 1.45; margin-top: 3px; }
+.ppe-ico svg { width: 40px; height: 40px; display: block; }
+.ppe-ico .ic-f { fill: #8fd8ef; }
+.ppe-ico .ic-warn { fill: #ffd21f; stroke: #1b1405; stroke-width: 2.5; stroke-linejoin: round; }
+.ppe-ico .ic-mirror { fill: rgba(143,216,239,.25); stroke: #8fd8ef; stroke-width: 2; }
+.ppe-ico .ic-shield { fill: rgba(61,220,132,.35); stroke: #3ddc84; stroke-width: 2.5; stroke-linejoin: round; }
+@media (max-width: 900px) { .class-pane { grid-template-columns: 1fr; } .class-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Графика примеров оборудования (SVG в тёмной сцене) */
+.class-art .a-body  { fill: rgba(130,170,210,.14); stroke: #8fa6b8; stroke-width: 2; }
+.class-art .a-top   { fill: rgba(130,170,210,.26); stroke: #8fa6b8; stroke-width: 2; }
+.class-art .a-paper { fill: #dfe7ee; stroke: #aebac6; stroke-width: 1.5; }
+.class-art .a-beam  { fill: none; stroke: #ff6b6b; stroke-width: 3; stroke-linecap: round; animation: beamPulse 1.5s ease-in-out infinite alternate; }
+.class-art .a-beam.a-dim { animation: none; opacity: .7; stroke-dasharray: 6 5; }
+.class-art .a-hot   { fill: #ff6b6b; animation: hotPulse 1.2s ease-in-out infinite alternate; }
+.class-art .a-mirror { stroke: #c9d6e2; stroke-width: 6; stroke-linecap: round; }
+.class-art .a-eye   { fill: rgba(143,216,239,.3); stroke: #8fd8ef; stroke-width: 2; }
+.class-art .a-warn  { fill: #ffd21f; stroke: #1b1405; stroke-width: 2.5; stroke-linejoin: round; }
+.class-art .a-t  { fill: #e8f0f7; font: 700 14px "Segoe UI", system-ui, sans-serif; letter-spacing: .04em; }
+.class-art .a-s  { fill: #93a7b8; font: 600 11.5px "Segoe UI", system-ui, sans-serif; }
+.class-art .a-goggle .a-body { fill: rgba(61,220,132,.2); stroke: #3ddc84; }
+@keyframes beamPulse { from { stroke-opacity: .5; } to { stroke-opacity: 1; } }
+@keyframes hotPulse  { from { opacity: .55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .class-art .a-beam, .class-art .a-hot { animation: none; } }
+
+/* ==========================================================================
+   Читаемость и устойчивость кнопок: тёмно-изумрудные плашки вместо
+   «белого по ярко-зелёному», кнопки не выезжают из своих блоков
+   ========================================================================== */
+.hotspot-layer .hs.active { background: #1a7f57; border-color: #146244; color: #fff; }
+.module-action { min-width: 0; }
+.module-action .btn { max-width: 100%; white-space: normal; text-align: center; line-height: 1.35; padding-left: 8px; padding-right: 8px; }
+.topic-foot .btn { max-width: 100%; }
+.home-disclaimer button { white-space: normal; text-align: left; }

@@ -10,3 +10,30 @@
 .module-action .btn { white-space: normal; text-align: center; line-height: 1.3; max-width: 100%; padding-left: 8px; padding-right: 8px; }
 .home-disclaimer button { white-space: normal; text-align: left; }
 .topic-foot .btn { max-width: 100%; }
+
+
+/* ==========================================================================
+   Длинные тексты: перенос и защита от вылезания за кнопки/плашки
+   (раздел «Основы физики и оптики» и соседние контролы)
+   ========================================================================== */
+/* Явления: 2 колонки — слова вроде «Монохроматичность» помещаются целиком */
+.phenomena-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.phenomenon { overflow-wrap: anywhere; line-height: 1.35; }
+.phenomenon span { letter-spacing: .02em; }
+/* Сегмент-кнопки (режим фокусировки и др.): разрешаем перенос и сжатие */
+.pctl .seg button {
+  min-width: 0; white-space: normal; text-align: center;
+  line-height: 1.3; overflow-wrap: anywhere;
+}
+.pctl label { min-width: 0; gap: 10px; }
+/* Строки результатов: длинные значения переносятся, а не вылезают */
+.result-row span, .result-row b { min-width: 0; overflow-wrap: anywhere; }
+/* Список тем: заголовки не выходят из кнопки */
+.tnav { min-width: 0; overflow-wrap: anywhere; }
+/* Заголовки подразделов и легенда — гарантированный перенос */
+.phys-sec-title, .physics-instruction, .phys-legend { overflow-wrap: anywhere; }
+/* Шапка: длинный пункт «03 Основы физики и оптики» не расталкивает строку —
+   навигация сжимается и прокручивается внутри topbar */
+.topbar .nav { min-width: 0; }
+/* Виджет классов опасности: подпись в узкой ячейке не вылезает из кнопки */
+.class-picker button { min-width: 0; overflow-wrap: anywhere; }

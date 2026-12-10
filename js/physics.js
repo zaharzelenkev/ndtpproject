@@ -55,7 +55,7 @@
     <div class="physics-parameters">
       <div class="pctl" data-for="angle"><label for="ph-angle">Угол падения α <output id="ph-angle-out"></output></label><input id="ph-angle" type="range" min="0" max="85" value="35"></div>
       <div class="pctl" data-for="pair"><label for="ph-pair">Пара сред (закон Снеллиуса)</label>
-        <select id="ph-pair">${Object.entries(MEDIA).map(([k, v]) => `<option value="${k}" ${k === 'ag' ? 'selected' : ''}>${v[0]} · n₁ = ${fmt2(v[1])} → n₂ = ${fmt2(v[2])}</option>`).join('')}</select></div>
+        <select id="ph-pair">${Object.entries(MEDIA).map(([k, v]) => `<option value="${k}" ${k === 'ag' ? 'selected' : ''}>${v[0]} · ${fmt2(v[1])} → ${fmt2(v[2])}</option>`).join('')}</select></div>
       <div class="pctl" data-for="source"><label for="ph-source">Источник света</label>
         <select id="ph-source">${Object.entries(SOURCES).map(([k, v]) => `<option value="${k}" ${k === 'white' ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
       <div class="pctl" data-for="focusMode"><label>Режим фокусировки</label>
@@ -135,7 +135,8 @@
     ctx.fillText(text, x, y);
     ctx.textAlign = 'left';
   }
-  /* подпись с фоном — текст никогда не ложится на линии «голым» */
+  /* подпись с фоном — текст никогда не ложится на линии «голым»;
+     если плашка пересекается с уже поставленной — сдвигается в свободное место */
   function chip(text, x, y, opt = {}) {
     const size = opt.size || 13, weight = opt.weight || 700;
     const color = opt.color || '#24352a', bg = opt.bg || 'rgba(248,247,241,.9)';
@@ -143,12 +144,36 @@
     ctx.font = `${weight} ${size}px system-ui`;
     const tw = ctx.measureText(text).width, padX = 7, padY = 4;
     const bw = tw + padX * 2, bh = size + padY * 2;
-    const bx = align === 'center' ? x - bw / 2 : align === 'right' ? x - bw : x;
-    const by = y - bh / 2;
+    let bx = align === 'center' ? x - bw / 2 : align === 'right' ? x - bw : x;
+    let by = y - bh / 2;
+    // --- анти-слипание: ищем ближайшее свободное место ---
+    const pad = 5;
+    const free = (X, Y) => {
+      if (X < 4 || Y < 4 || X + bw > W - 4 || Y + bh > H - 4) return false;
+      return !chipSpots.some((r) => X < r.x + r.w + pad && X + bw + pad > r.x &&
+                                      Y < r.y + r.h + pad && Y + bh + pad > r.y);
+    };
+    if (!free(bx, by)) {
+      const offs = [];
+      for (const dy of [bh + 5, -(bh + 5), 2 * (bh + 5), -2 * (bh + 5), 3 * (bh + 5), -3 * (bh + 5)]) {
+        offs.push([0, dy], [16, dy], [-16, dy], [34, dy], [-34, dy]);
+      }
+      for (const dx of [0, 16, -16, 34, -34, 52, -52]) offs.push([dx, 0]);
+      let found = false;
+      for (const [dx, dy] of offs) {
+        if (free(bx + dx, by + dy)) { bx += dx; by += dy; found = true; break; }
+      }
+      if (!found) {   // последний шанс — прижать к краю холста
+        bx = Math.max(4, Math.min(bx, W - 4 - bw));
+        by = Math.max(4, Math.min(by, H - 4 - bh));
+      }
+    }
+    chipSpots.push({ x: bx, y: by, w: bw, h: bh });
+    // --- отрисовка ---
     rr(bx, by, bw, bh, 6); ctx.fillStyle = bg; ctx.fill();
     ctx.strokeStyle = border; ctx.lineWidth = 1; ctx.stroke();
     ctx.fillStyle = color; ctx.textBaseline = 'middle';
-    ctx.fillText(text, bx + padX, y + 1);
+    ctx.fillText(text, bx + padX, by + bh / 2 + 1);
     ctx.textBaseline = 'alphabetic';
   }
   function arrow(x1, y1, x2, y2, color, width = 4, head = 12) {
@@ -208,7 +233,9 @@
     if (nm <= 780) return '#e0453a';
     return '#8a4b3a';   // ИК — условный цвет
   }
+  let chipSpots = [];               // занятые плашки — чтобы не слипались
   function drawBase() {
+    chipSpots = [];
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#f8f7f1'; ctx.fillRect(0, 0, W, H);
     for (let x = 0; x < W; x += 50) line(x, 0, x, H, 'rgba(65,80,65,.07)', 1);

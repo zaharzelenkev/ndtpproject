@@ -886,7 +886,7 @@
         txt(ctx, 'выходного пучка нет', w - 14, cy - 12, { size: 11, color: p.muted, align: 'right' });
       }
 
-      // --- шкала накачки с порогом
+      // --- шкала накачки с порогом + инверсия населённостей
       const bx = 14, by = h - 40, bw = w * 0.42, bh = 9;
       rr(ctx, bx, by, bw, bh, 5); ctx.fillStyle = p.track; ctx.fill();
       const pw = bw * (power / 100);
@@ -894,6 +894,13 @@
       const tx = bx + bw * (thr / 100);
       seg(ctx, tx, by - 4, tx, by + bh + 4, p.bad, 2);
       txt(ctx, 'порог', tx + 5, by - 7, { size: 9.5, weight: 800, color: p.bad });
+      // инверсия: растёт с накачкой, насыщается на пороге генерации
+      const inv = Math.min(100, (power / thr) * 100);
+      txt(ctx, 'ИНВЕРСИЯ НАСЕЛЁННОСТЕЙ ' + Math.round(inv) + '%', bx, h - 24, { size: 9, weight: 800, color: p.muted });
+      const invY = h - 17, invH = 7;
+      rr(ctx, bx, invY, bw, invH, 4); ctx.fillStyle = p.track; ctx.fill();
+      const iw = bw * (inv / 100);
+      if (iw > 1) { rr(ctx, bx, invY, iw, invH, 4); ctx.fillStyle = inv >= 100 ? p.ok : p.warn; ctx.fill(); }
 
       // --- статус генерации
       const status = on ? 'ГЕНЕРАЦИЯ · накачка выше порога' : 'ПОРОГ НЕ ДОСТИГНУТ · генерации нет';

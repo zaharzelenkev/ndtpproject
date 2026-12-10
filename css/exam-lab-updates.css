@@ -17,7 +17,17 @@
    (раздел «Основы физики и оптики» и соседние контролы)
    ========================================================================== */
 /* Явления: 2 колонки — слова вроде «Монохроматичность» помещаются целиком */
-.phenomena-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.phenomena-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+/* «Разлепить»: воздух между всеми блоками раздела */
+.physics-controls { gap: 18px; }
+.phys-section { margin-bottom: 20px; }
+.phys-sec-title { margin: 6px 0 12px; padding: 10px 13px; }
+.physics-parameters { gap: 15px; }
+.result-row { padding: 10px 0; }
+.physics-hint { padding: 13px 14px; }
+.physics-bottom { margin-top: 20px; gap: 18px; align-items: start; }
+.laser-characteristics { margin-top: 20px; }
+.laser-characteristics .btn { margin-top: 14px; }
 .phenomenon { overflow-wrap: anywhere; line-height: 1.35; }
 .phenomenon span { letter-spacing: .02em; }
 /* Сегмент-кнопки (режим фокусировки и др.): разрешаем перенос и сжатие */

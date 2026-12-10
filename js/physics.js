@@ -129,9 +129,13 @@
     ctx.setLineDash([]);
   }
   function dot(x, y, color, r = 6) { ctx.beginPath(); ctx.fillStyle = color; ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+  let labelSpots = [];
   function label(text, x, y, color = '#39443a', size = 15, weight = 600, align = 'left') {
     ctx.fillStyle = color; ctx.font = `${weight} ${size}px system-ui`;
     ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
+    const tw = ctx.measureText(text).width;
+    const lx = align === 'center' ? x - tw / 2 : align === 'right' ? x - tw : x;
+    labelSpots.push({ x: lx, y: y - size * 0.8, w: tw, h: size });
     ctx.fillText(text, x, y);
     ctx.textAlign = 'left';
   }
@@ -147,7 +151,7 @@
     let bx = align === 'center' ? x - bw / 2 : align === 'right' ? x - bw : x;
     let by = y - bh / 2;
     // --- анти-слипание: ищем ближайшее свободное место ---
-    const pad = 5;
+    const pad = 9;
     const free = (X, Y) => {
       if (X < 4 || Y < 4 || X + bw > W - 4 || Y + bh > H - 4) return false;
       return !chipSpots.some((r) => X < r.x + r.w + pad && X + bw + pad > r.x &&
@@ -155,7 +159,7 @@
     };
     if (!free(bx, by)) {
       const offs = [];
-      for (const dy of [bh + 5, -(bh + 5), 2 * (bh + 5), -2 * (bh + 5), 3 * (bh + 5), -3 * (bh + 5)]) {
+      for (const dy of [bh + 9, -(bh + 9), 2 * (bh + 9), -2 * (bh + 9), 3 * (bh + 9), -3 * (bh + 9)]) {
         offs.push([0, dy], [16, dy], [-16, dy], [34, dy], [-34, dy]);
       }
       for (const dx of [0, 16, -16, 34, -34, 52, -52]) offs.push([dx, 0]);
@@ -235,7 +239,7 @@
   }
   let chipSpots = [];               // занятые плашки — чтобы не слипались
   function drawBase() {
-    chipSpots = [];
+    chipSpots = []; labelSpots = [];
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#f8f7f1'; ctx.fillRect(0, 0, W, H);
     for (let x = 0; x < W; x += 50) line(x, 0, x, H, 'rgba(65,80,65,.07)', 1);
@@ -301,7 +305,7 @@
     line(70, y0, 1020, y0, '#66775e', 2);
     for (const t of [400, 500, 600, 700]) { const x = map(t); line(x, y0 + 10, x, y0 + 18, '#66775e', 2); label(t + '', x, y0 + 34, '#697567', 12, 600, 'center'); }
     label('нм', 1030, y0 + 34, '#697567', 12, 600);
-    chip('УФ', 110, y0 + 52, { align: 'center', size: 11 }); chip('ВИДИМОЕ', 500, y0 + 52, { align: 'center', size: 11 }); chip('ИК', 935, y0 + 52, { align: 'center', size: 11 });
+    chip('УФ', 110, y0 + 64, { align: 'center', size: 11 }); chip('ВИДИМОЕ', 500, y0 + 64, { align: 'center', size: 11 }); chip('ИК', 935, y0 + 64, { align: 'center', size: 11 });
     // кривая яркости лампы — широкий непрерывный «холм»
     ctx.beginPath(); ctx.moveTo(150, y0 - 10);
     for (let x = 150; x <= 850; x += 5) {
@@ -311,8 +315,8 @@
     ctx.lineTo(850, y0 - 10); ctx.closePath();
     ctx.fillStyle = 'rgba(224,139,58,.22)'; ctx.fill();
     ctx.strokeStyle = 'rgba(180,110,50,.8)'; ctx.lineWidth = 2.5; ctx.stroke();
-    chip('ЛАМПА: непрерывный спектр (ширина линий ≈ сотни нм)', 96, 58, {});
-    chip('яркость лампы', 96, 84, { size: 12, weight: 600, color: '#697567' });
+    chip('ЛАМПА: непрерывный спектр (ширина линий ≈ сотни нм)', 96, 56, {});
+    chip('яркость лампы', 96, 94, { size: 12, weight: 600, color: '#697567' });
     // лазерная линия
     const lx = map(nm);
     const visible = nm >= 380 && nm <= 780;
@@ -322,7 +326,7 @@
     ctx.restore();
     dot(lx, y0 - 190, col, 6);
     const right = lx > 620;
-    chip('ЛАЗЕР: одна λ = ' + nm + ' нм · ширина линии ≈ единицы нм', right ? lx - 12 : lx + 14, y0 - 215, { color: '#24352a', align: right ? 'right' : 'left' });
+    chip('ЛАЗЕР: одна λ = ' + nm + ' нм · ширина линии ≈ единицы нм', right ? lx - 12 : lx + 14, y0 - 206, { color: '#24352a', align: right ? 'right' : 'left' });
     if (!visible) chip('невидимое излучение', right ? lx - 12 : lx + 14, y0 - 56, { color: '#8a4b3a', align: right ? 'right' : 'left' });
     return {
       hint: 'Монохроматичность — свет лазера состоит практически из одной длины волны (узкая спектральная линия), тогда как лампа излучает непрерывный спектр сразу многих волн. Узкая линия даёт возможность точно подбирать длину волны под материал и СИЗ.',
@@ -489,8 +493,11 @@
 
   /* ================================================================ 6. Дисперсия */
   function drawDisperse() {
-    const A = { x: 540, y: 108 }, BL = { x: 405, y: 330 }, BR = { x: 675, y: 330 };
-    const inX = 80, inY = 215;
+    // призма с углом у вершины ≈58°: для n≈1,51–1,53 внутреннее падение на
+    // второй грани (39°) меньше критического (≈41°) — луч всегда выходит,
+    // а разложение в спектр сохраняется
+    const A = { x: 540, y: 77 }, BL = { x: 400, y: 330 }, BR = { x: 680, y: 330 };
+    const inX = 80, inY = 185;
     // призма
     ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(BL.x, BL.y); ctx.lineTo(BR.x, BR.y); ctx.closePath();
     ctx.fillStyle = 'rgba(130,175,205,.16)'; ctx.fill();
@@ -523,17 +530,20 @@
       const ex = p2.x + t2.x * tEnd, ey = p2.y + t2.y * tEnd;
       line(p1.x, p1.y, p2.x, p2.y, color, Math.max(2, width - 1));
       line(p2.x, p2.y, ex, ey, color, width);
-      return { ex, ey, n };
+      return { ex, ey, sx: p2.x, sy: p2.y, n };
     };
     line(inX, inY, p1.x, p1.y, '#8f978b', 4);             // входящий пучок (общий для всех λ)
     let rows = [];
     if (state.source === 'white') {
-      const LAM = [[700, '#e14c3a'], [620, '#e08b3a'], [550, '#c9c23a'], [490, '#3aa655'], [450, '#3fa8c9'], [420, '#4a6fd9'], [400, '#8a55c9']];
+      const LAM = [[700, '#e14c3a'], [610, '#e08b3a'], [530, '#3aa655'], [460, '#3d6fd9'], [400, '#8a55c9']];
+      const FRACS = [0.30, 0.45, 0.60, 0.75, 0.90];   // плашки вдоль своих лучей, вразнобой
       chip('белый свет (смесь длин волн)', inX + 6, inY - 24, {});
-      for (const [lmb, c] of LAM) {
+      LAM.forEach(([lmb, c], i) => {
         const r = trace(lmb, c, 3.5);
-        if (r) chip(lmb + ' нм', Math.min(r.ex, W - 14), r.ey, { align: 'right', color: c, size: 12 });
-      }
+        if (!r) return;
+        const fx = r.sx + (r.ex - r.sx) * FRACS[i], fy = r.sy + (r.ey - r.sy) * FRACS[i];
+        chip(lmb + ' нм', Math.min(fx + 60, W - 14), fy, { align: 'right', color: c, size: 12 });
+      });
       rows = [
         ['Источник', 'белый свет (непрерывный спектр)'],
         ['Показатель преломления', 'n(700 нм) = ' + fmt2(cauchy(700)) + ' … n(400 нм) = ' + fmt2(cauchy(400))],
@@ -545,7 +555,8 @@
       const r = trace(lmb, c, 5);
       chip(SOURCES[state.source], inX + 6, inY - 24, { color: c });
       if (r) {
-        chip('λ = ' + lmb + ' нм · одно отклонение', Math.min(r.ex, W - 14), r.ey, { align: 'right', color: c });
+        const fx = r.sx + (r.ex - r.sx) * 0.7, fy = r.sy + (r.ey - r.sy) * 0.7;
+        chip('λ = ' + lmb + ' нм · одно отклонение', Math.min(fx + 130, W - 14), fy, { align: 'right', color: c });
         chip('без разложения в спектр', 850, 404, { align: 'center', color: '#2f9d4f' });
       }
       rows = [
@@ -866,5 +877,5 @@
   setInputVisibility();
   update();
   window.addEventListener('resize', () => renderText());
-  NDTP.physics = { draw: renderText };
+  NDTP.physics = { draw: renderText, spots: () => chipSpots.slice(), labels: () => labelSpots.slice() };
 })();

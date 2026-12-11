@@ -65,7 +65,7 @@
         </span></div>
       <div class="pctl" data-for="focus"><label for="ph-focus">Фокусное расстояние F <output id="ph-focus-out"></output></label><input id="ph-focus" type="range" min="25" max="85" value="45"></div>
       <div class="pctl" data-for="obj"><label for="ph-obj">Положение предмета AB (s) <output id="ph-obj-out"></output></label><input id="ph-obj" type="range" min="10" max="90" step="0.5" value="60"></div>
-      <div class="pctl" data-for="wavelength"><label for="ph-wavelength">Длина волны <output id="ph-wavelength-out"></output></label><input id="ph-wavelength" type="range" min="380" max="10600" value="532"></div>
+      <div class="pctl" data-for="wavelength"><label for="ph-wavelength">Длина волны <output id="ph-wavelength-out"></output></label><input id="ph-wavelength" type="range" min="0" max="100000" step="1" value="34200"></div>
       <div class="pctl" data-for="slit"><label for="ph-slit">Ширина щели <output id="ph-slit-out"></output></label><input id="ph-slit" type="range" min="12" max="90" value="42"></div>
       <div class="pctl" data-for="phase"><label for="ph-phase">Сдвиг фаз <output id="ph-phase-out"></output></label><input id="ph-phase" type="range" min="0" max="100" value="0"></div>
       <div class="pctl" data-for="polar"><label for="ph-polar">Ось поляризатора <output id="ph-polar-out"></output></label><input id="ph-polar" type="range" min="0" max="180" value="35"></div>
@@ -93,9 +93,18 @@
 
   function fmt1(x) { return (Math.round(x * 10) / 10).toFixed(1).replace('.', ','); }
   function fmt2(x) { return x.toFixed(2).replace('.', ','); }
+  /* Ползунок длины волны хранит «позицию» (0…100000), а не сами нанометры:
+     видимый диапазон получает 90 % хода ползунка — линия спектра в видимом
+     движется медленно, в ИК (10 % хода) — быстро; раньше было наоборот. */
+  const wlPosToNm = (p) => {
+    p = Math.max(0, Math.min(100000, p));
+    return p <= 90000 ? 380 + (p / 90000) * 400 : 780 + ((p - 90000) / 10000) * 9820;
+  };
+  const wlNmToPos = (nm) => (nm <= 780 ? ((nm - 380) / 400) * 90000 : 90000 + ((nm - 780) / 9820) * 10000);
+
   function getInput() {
     state.angle = +$('#ph-angle').value;
-    state.wavelength = +$('#ph-wavelength').value;
+    state.wavelength = Math.round(wlPosToNm(+$('#ph-wavelength').value));
     state.focus = +$('#ph-focus').value;
     state.obj = +$('#ph-obj').value;
     state.slit = +$('#ph-slit').value;

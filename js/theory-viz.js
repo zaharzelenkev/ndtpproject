@@ -124,6 +124,15 @@
   }
   function fmtNm(nm) { return (Math.round(nm) + '') + ' нм'; }
 
+  // Ход ползунка monoNm (0…100000): видимый диапазон — 85 % хода (линия ползёт
+  // медленно), ИК — 10 % (быстро), УФ — 5 %. Ползунок хранит позицию, не нанометры.
+  function posToNm(p) {
+    p = Math.max(0, Math.min(100000, p));
+    if (p <= 5000) return 180 + (p / 5000) * 200;
+    if (p <= 90000) return 380 + ((p - 5000) / 8500) * 400;
+    return 780 + ((p - 90000) / 10000) * 9820;
+  }
+
   // --------------------------------------------------------------------------
   //  Регистрация, монтирование, цикл отрисовки
   // --------------------------------------------------------------------------
@@ -136,7 +145,9 @@
   function readControls(el, st) {
     el.querySelectorAll('[data-viz-ctl]').forEach((c) => {
       const k = c.dataset.vizCtl;
-      st[k] = c.type === 'range' || c.type === 'number' ? Number(c.value) : c.value;
+      let v = c.type === 'range' || c.type === 'number' ? Number(c.value) : c.value;
+      if (k === 'monoNm') v = Math.round(posToNm(v));   // позиция ползунка → нанометры
+      st[k] = v;
     });
     el.querySelectorAll('[data-viz-set][aria-pressed="true"], [data-viz-set].on').forEach((c) => {
       st[c.dataset.vizSet] = coerce(c.dataset.vizVal);
@@ -168,7 +179,8 @@
     const c = e.target.closest && e.target.closest('[data-viz-ctl]');
     if (!c || !inst.el.contains(c)) return;
     const key = c.dataset.vizCtl;
-    const value = c.type === 'range' || c.type === 'number' ? Number(c.value) : c.value;
+    let value = c.type === 'range' || c.type === 'number' ? Number(c.value) : c.value;
+    if (key === 'monoNm') value = Math.round(posToNm(value));   // позиция ползунка → нанометры
     inst.st[key] = value;
     const out = inst.el.querySelector(`[data-viz-out="${key}"]`);
     if (out) out.textContent = fmtOut(inst.def, key, value);
@@ -310,8 +322,15 @@
       const y0 = h * 0.52, A = h * 0.26;
       const lam = 55 + ((st.wl - 300) / 900) * 115;              // длина волны в пикселях
       const k = (Math.PI * 2) / lam;
-      const v = 120;                                             // условная скорость распространения, px/с
-      const om = k * v;
+      const v = 120;
+      // Скорость колебаний переключена местами: невидимый диапазон (УФ/ИК)
+      // колеблется быстро — с той скоростью, что раньше была у видимого, а
+      // видимый — спокойно, с той, что была у невидимого. Пространственная λ
+      // (расстояние между гребнями) остаётся физически верной.
+      const wlSpd = st.wl < 380 ? 380 + ((st.wl - 300) / 80) * 400
+        : st.wl <= 780 ? 780 + ((st.wl - 380) / 400) * 420
+        : 380 + ((st.wl - 780) / 420) * 400;                                             // условная скорость распространения, px/с
+      const om = ((Math.PI * 2) / (55 + ((wlSpd - 300) / 900) * 115)) * v;
       const x0 = 26, x1 = w - 26;
 
       // сетка и ось

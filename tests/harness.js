@@ -141,7 +141,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check('дисперсия: лазер 532 нм → НЕ раскладывается в спектр', physText().includes('НЕ раскладыва'));
 
   click(ph('mono')); await sleep(70);
-  setInput('ph-wavelength', 650); await sleep(70);
+  // ползунок хранит позицию (0…100000): 650 нм = 60750 (видимая зона)
+  setInput('ph-wavelength', 60750); await sleep(70);
   check('монохроматичность: λ=650 нм в результатах', physText().includes('650'));
 
   click(ph('polarize')); await sleep(70);

@@ -72,7 +72,7 @@
           <div class="vsplit-stage">
             <canvas width="640" height="300" aria-label="Сравнение спектра лампы и лазера"></canvas>
             <div class="vsplit-ctl">
-              <label>Длина волны лазера<input type="range" min="180" max="10600" step="1" value="532" data-viz-ctl="monoNm"><output data-viz-out="monoNm">532 нм</output></label>
+              <label>Длина волны лазера<input type="range" min="0" max="100000" step="1" value="8230" data-viz-ctl="monoNm"><output data-viz-out="monoNm">532 нм</output></label>
             </div>
           </div>
         </section>

@@ -38,6 +38,20 @@
     return Math.round(780 + ((pos - 62) / 38) * (10600 - 780));
   };
   const SPECTRUM_QUICK = [450, 532, 650, 1064, 10600];
+  // Ход ползунка (0…100000) распределён так, что видимый диапазон занимает
+  // 85 % хода: линия в видимом ползёт медленно, в ИК (10 %) — быстро, в УФ (5 %) —
+  // средне. Раньше ползунок был линейным по нанометрам и видимое «дёргалось».
+  const posToNm = (p) => {
+    p = Math.max(0, Math.min(100000, p));
+    if (p <= 5000) return 180 + (p / 5000) * 200;
+    if (p <= 90000) return 380 + ((p - 5000) / 8500) * 400;
+    return 780 + ((p - 90000) / 10000) * 9820;
+  };
+  const nmToPos = (nm) => {
+    if (nm <= 380) return ((nm - 180) / 200) * 5000;
+    if (nm <= 780) return 5000 + ((nm - 380) / 400) * 8500;
+    return 90000 + ((nm - 780) / 9820) * 10000;
+  };
 
   // ---------------------------------------------------------------- карточки классов опасности
   const ppeIcon = {
@@ -172,7 +186,7 @@
     if (t.widget === 'spectrum') {
       const nm = s.nm == null ? 1064 : s.nm;
       body = `
-        <div class="wrow"><label for="wv-${id}">Длина волны</label><input id="wv-${id}" type="range" min="180" max="10600" step="1" value="${nm}" data-widget-range="nm"><output data-out="nm">${nm} нм</output></div>
+        <div class="wrow"><label for="wv-${id}">Длина волны</label><input id="wv-${id}" type="range" min="0" max="100000" step="1" value="${Math.round(nmToPos(nm))}" data-widget-range="nm"><output data-out="nm">${nm} нм</output></div>
         <div class="spectrum spec-pw" data-spectrum aria-label="Спектральная шкала: видимый диапазон увеличен по ширине">
           <i class="band uv" style="left:0;width:12%"></i>
           <i class="band vis" style="left:12%;width:50%"></i>
@@ -407,7 +421,7 @@
     const el=e.target;
     if(el.matches('[data-widget-range]')){
       const key=el.dataset.widgetRange, s=widgetState[currentId];
-      s[key]=Number(el.value);
+      s[key]=key==='nm' ? Math.round(posToNm(Number(el.value))) : Number(el.value);
       updateWidgetOut();
     }
     if(el.matches('[data-widget-select]')){
@@ -442,7 +456,7 @@
     const s = widgetState[currentId] || (widgetState[currentId] = {});
     s.nm = Math.max(180, Math.min(10600, Math.round(nm)));
     const slider = content.querySelector('[data-widget-range="nm"]');
-    if (slider) slider.value = s.nm;
+    if (slider) slider.value = Math.round(nmToPos(s.nm));
     updateWidgetOut();
     autoCompleteWidget();
   }
@@ -485,6 +499,7 @@
   nav.addEventListener('click',onClick);
   content.addEventListener('click',onClick);
   content.addEventListener('change',onChange);
+  content.addEventListener('input',onChange);   // живое обновление при перетаскивании ползунков
   bus.on('store:change',()=>{renderNav();updateProgress();});
   bus.on('page:theory',()=>{if(!currentId)renderTopic('t01');});
   C.onReady(()=>{

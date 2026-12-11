@@ -2385,7 +2385,7 @@ function startGame(THREE) {
     },
   };
 
-  const auxiliary = { large: {}, welding: {}, window: {}, incidents: {}, visitor: null };
+  const auxiliary = { large: {}, welding: {}, window: {}, visitor: null };
   // Расширяем три физических шаблона десятью отдельными учебными сценариями.
   for (const def of NDTP.labScenarioDefinitions || []) {
     const base = SCENARIOS[def.template];
@@ -2926,14 +2926,6 @@ function startGame(THREE) {
     box(auxiliary.window.curtain,0.96,1.09,0.025,M.blue,0.51,-0.015,0.09);
     auxiliary.window.button=makeButton(win,0.045,M.blue,1.02,-0.48,0.08);
     labelPlate(win,'ОКНО · ШТОРА / ПО ЛОКАЛЬНОМУ ПЛАНУ',1.85,0.1,0,0.75,0.08,{bg:'#41634d'});
-    // Отдельные аварийные сценарии: реакция безопасно завершает виртуальную попытку.
-    const ig=new THREE.Group(); ig.position.set(6.25,1.25,2.0); scene.add(ig);
-    box(ig,1.1,1.2,0.09,M.white,0,0,0);
-    labelPlate(ig,'УЧЕБНЫЕ АВАРИИ',0.95,0.09,0,0.69,0.052,{bg:'#805d36'});
-    auxiliary.incidents.co2=button(ig,-0.3,0.32,M.red,'CO₂');
-    auxiliary.incidents.fiber=button(ig,0,0.32,M.red,'FIBER');
-    auxiliary.incidents.diode=button(ig,0.3,0.32,M.red,'DIODE');
-    labelPlate(ig,'Выберите отказ для разбора',0.92,0.07,0,-0.39,0.052,{bg:'#596957'});
     // Условные посетители находятся за разметкой; взаимодействие выводит правила допуска.
     const people=new THREE.Group(); people.position.set(0.7,0,4.8); scene.add(people);
     for (const [x,color] of [[-0.24,0x597b68],[0.24,0xb27b54]]) {
@@ -3010,9 +3002,6 @@ function startGame(THREE) {
     registerInteractable(auxiliary.welding.exhaustBtn,{name:'Местная вытяжка сварочного поста',action:'включить вытяжку поста',onUse:()=>{state.welding.exhaust=true;ui.hudDirty=true;toast('ok','Вытяжка включена','Проверка условная, виртуальная.');}});
     registerInteractable(auxiliary.welding.startBtn,{name:'Пульт сварочного поста — Старт',action:'выполнить контрольный цикл',enabled:()=>state.welding.grounded&&state.welding.screen&&state.welding.exhaust,why:()=> 'сначала проверьте заземление, защитную штору и вытяжку',onUse:()=>{state.welding.completed=true;ui.hudDirty=true;toast('ok','Контрольный цикл завершён','Только учебная модель; реальную сварку выполняют по инструкции и допуску.');}});
     registerInteractable(auxiliary.welding.faultBtn,{name:'Авария сварочного поста',action:'смоделировать нештатную ситуацию',onUse:()=>emergency('Нештатная ситуация на сварочном посту',['Прекратить виртуальный цикл и не возобновлять его до проверки.','Следовать инструкции сварочного поста и локальному аварийному плану; оповестить руководителя лаборатории.'])});
-    registerInteractable(auxiliary.incidents.co2,{name:'Отказ вытяжки CO₂-станка',action:'разобрать отказ вытяжки CO₂',onUse:()=>{stopMachine('co2');emergency('Отказ вытяжки CO₂-станка',['Учебная установка остановлена. Не возобновляйте резку и не обходите блокировки.','Оповестите руководителя лаборатории, выполняйте локальный аварийный план и инструкцию именно этого станка.','Окно открывайте только если это прямо предусматривает местный план; это не универсальная мера.']);}});
-    registerInteractable(auxiliary.incidents.fiber,{name:'Отказ защитного экрана волоконного маркировщика',action:'разобрать отказ экрана',onUse:()=>{stopMachine('fiber');emergency('Нарушена защита волоконного маркировщика',['Виртуальную маркировку остановить. Не смотреть в оптический тракт и не возобновлять работу до проверки защитного экрана.','Ограничить доступ, сообщить ответственному и действовать по инструкции маркировщика и локальному аварийному плану.']);}});
-    registerInteractable(auxiliary.incidents.diode,{name:'Потеря обдува диодного гравёра',action:'разобрать потерю обдува',onUse:()=>{stopMachine('diode');emergency('Потеря обдува диодного гравёра',['Виртуальную гравировку остановить; не продолжать цикл при неисправности обдува.','Если есть дым или возгорание, оповестить ответственного и выполнять локальный план эвакуации/пожара. Не возобновлять работу до проверки станка.']);}});
     registerInteractable(auxiliary.window.button,{name:'Окно и штора',action:()=>auxiliary.window.open?'закрыть окно':'открыть окно',onUse:()=>{auxiliary.window.open=!auxiliary.window.open;auxiliary.window.curtain.position.x=auxiliary.window.open?1.02:0;toast('info',auxiliary.window.open?'Окно отмечено открытым':'Окно отмечено закрытым','Элемент виртуальной сцены. Открывать окно при аварии можно только если это прямо предусмотрено местным аварийным планом.');}});
     registerInteractable(auxiliary.visitor,{name:'Посетители в лаборатории',action:'объяснить правила допуска',onUse:()=>showModal({kind:'warn',kicker:'ПОСЕТИТЕЛИ',title:'Безопасный допуск',list:['Посетители не должны находиться в рабочей зоне действующего лазера.','Назначьте сопровождающего и выполните локальный инструктаж.','При нештатной ситуации следуйте плану лаборатории.'],buttons:[{label:'Понятно',cls:'primary',onClick:closeAndResume}]})});
 

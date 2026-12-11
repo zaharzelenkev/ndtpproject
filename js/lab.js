@@ -732,13 +732,6 @@ function startGame(THREE) {
     cyl(clock, 0.22, 0.22, 0.03, M.darkMetal, 0, 0, 0, 40).rotation.x = Math.PI / 2;
     decor.clock = makeScreen(clock, 0.38, 0.38, 256, 256, 0, 0, 0.017);
 
-    // табуреты
-    for (const [x, z] of [[2.9, 1.3], [-2.3, 1.6]]) {
-      const st = new THREE.Group(); st.position.set(x, 0, z); scene.add(st);
-      cyl(st, 0.17, 0.17, 0.045, M.black, 0, 0.5, 0, 24); cyl(st, 0.025, 0.025, 0.46, M.steel, 0, 0.25, 0, 12);
-      cyl(st, 0.18, 0.2, 0.03, M.darkMetal, 0, 0.015, 0, 24);
-      addCollider(x - 0.18, z - 0.18, x + 0.18, z + 0.18);
-    }
   }
 
   function updateClock() {

@@ -602,7 +602,7 @@
     chip('линза · F = ' + Fcm + ' см', lensX, CY + h + 34, { align: 'center' });
     // параллельный пучок → сходятся в F' → расходятся
     const Fx = lensX + Fpx;
-    for (const dy of [-100, -50, 0, 50, 100]) {
+    for (const dy of [-60, -30, 0, 30, 60]) {
       line(95, CY + dy, lensX, CY + dy, col, 3.5);
       line(lensX, CY + dy, Fx, CY, col, 3.5);
       const slope = (CY - (CY + dy)) / (Fx - lensX);
@@ -630,8 +630,10 @@
     const col = beamColor(state.wavelength);
     const nearF = Math.abs(sCm - fCm) < 1.5;
     const real = sCm > fCm;
-    // высота предмета подобрана так, чтобы третий луч (через F) попадал на линзу
-    const hObj = nearF ? 40 : Math.round(Math.min(70, Math.max(16, 74 * Math.abs(sPx - fPx) / fPx)));
+    // высота предмета подобрана так, чтобы третий луч (через F) попадал в апертуру линзы (h = 74)
+    const need = 74 * Math.abs(sPx - fPx) / fPx;    // предельная высота предмета: пересечение y3 ≤ 74
+    const showR3 = !nearF && need >= 16;            // иначе луч3 уходит за край линзы — строим по двум лучам
+    const hObj = nearF ? 40 : showR3 ? Math.round(Math.min(66, need * 66 / 74)) : 40;
     const objX = lensX - sPx, objTop = CY - hObj;
     line(70, CY, 1035, CY, '#66775e', 2, [10, 7]);
     // линза (в этом режиме F задан)
@@ -659,7 +661,7 @@
       // в фокусе лучи после линзы не сходятся — изображение в бесконечности
       const y1 = objTop;
       line(objX, y1, lensX, y1, col, 3);
-      line(lensX, y1, 1030, CY + (1030 - lensX) * ((CY - y1) / fPx), col, 3);
+      line(lensX, y1, 1030, y1 + (1030 - lensX) * ((CY - y1) / fPx), col, 3);
       const slope2 = (CY - objTop) / (lensX - objX);
       line(objX, objTop, 1030, CY + (1030 - lensX) * slope2, col, 3);
       chip('s = f: лучи после линзы не сходятся — изображение в бесконечности', lensX + 30, CY - 130, { color: '#a3483d' });
@@ -680,18 +682,22 @@
     const y1 = A.y;
     line(A.x, A.y, lensX, y1, col, 3);
     const slope1 = (CY - y1) / fPx;
-    line(lensX, y1, 1030, CY + (1030 - lensX) * slope1, col, 3);
+    line(lensX, y1, 1030, y1 + (1030 - lensX) * slope1, col, 3);
     // 2) через оптический центр — без отклонения
     const slope2 = (CY - A.y) / (lensX - A.x);
     line(A.x, A.y, 1030, CY + (1030 - lensX) * slope2, col, 3);
-    // 3) через передний фокус F → после линзы параллельно оси
+    // 3) через передний фокус F → после линзы параллельно оси (если луч попадает в апертуру)
     const Fx = lensX - fPx;
-    let d3x = Fx - A.x, d3y = CY - A.y;
-    if (Math.abs(d3x) < 1) { d3x = 1; d3y = 0; }
-    if (d3x < 0) { d3x = -d3x; d3y = -d3y; }               // направление к линзе
-    const y3 = A.y + ((lensX - A.x) * d3y) / d3x;
-    line(A.x, A.y, lensX, y3, col, 3);
-    line(lensX, y3, 1030, y3, col, 3);
+    if (showR3) {
+      let d3x = Fx - A.x, d3y = CY - A.y;
+      if (Math.abs(d3x) < 1) { d3x = 1; d3y = 0; }
+      if (d3x < 0) { d3x = -d3x; d3y = -d3y; }             // направление к линзе
+      const y3 = A.y + ((lensX - A.x) * d3y) / d3x;
+      line(A.x, A.y, lensX, y3, col, 3);
+      line(lensX, y3, 1030, y3, col, 3);
+    } else {
+      chip('луч через F уходит за апертуру линзы — изображение строим по двум лучам', lensX + 30, CY - 130, { color: '#a3483d' });
+    }
 
     let kind;
     if (real && imgX <= 1030) {
